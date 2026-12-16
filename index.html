@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontaktkraft – kontakta makthavarna</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --text: #e8eaf0;
+    --muted: #9aa3b2; --accent: #4f8cff; --ok: #3ecf8e; --warn: #f5a623;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header { padding: 28px 20px 12px; max-width: 960px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 1.8rem; }
+  .sub { color: var(--muted); font-size: 0.95rem; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+  .search {
+    width: 100%; padding: 12px 14px; margin: 18px 0 24px;
+    border-radius: 10px; border: 1px solid #2a2f3a; background: var(--card);
+    color: var(--text); font-size: 1rem;
+  }
+  h2 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--accent); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid #232733; border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .card p { margin: 0 0 8px; color: var(--muted); font-size: 0.88rem; }
+  .card a { color: var(--accent); text-decoration: none; word-break: break-all; font-size: 0.9rem; }
+  .card a:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+    background: #1e2430; color: var(--muted); margin-top: 8px;
+  }
+  .badge.ok { background: #14352a; color: var(--ok); }
+  form.report {
+    background: var(--card); border: 1px solid #232733; border-radius: 12px;
+    padding: 18px; margin-top: 16px;
+  }
+  form.report label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+  form.report select, form.report input, form.report textarea {
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2a2f3a;
+    background: #0f1115; color: var(--text); font-size: 0.95rem; font-family: inherit;
+  }
+  form.report button {
+    margin-top: 14px; padding: 11px 18px; border: none; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 0.95rem; cursor: pointer;
+  }
+  form.report button:hover { opacity: 0.9; }
+  .reports { margin-top: 14px; }
+  .report-item {
+    background: #12151c; border: 1px solid #232733; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;
+  }
+  .report-item .meta { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+  .note {
+    background: #1a1d26; border-left: 3px solid var(--warn); padding: 12px 14px;
+    border-radius: 8px; color: var(--muted); font-size: 0.85rem; margin: 16px 0;
+  }
+  footer { color: var(--muted); font-size: 0.8rem; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kontaktkraft</h1>
+  <div class="sub">Hitta rätt kontaktväg till plattformar och politiker – och rapportera hur snabbt de svarar.</div>
+</header>
+<main>
+  <input class="search" id="search" placeholder="Sök plattform, land eller kanal…">
+
+  <div class="note">
+    <strong>Viktigt:</strong> Svarstiderna nedan är <em>användarrapporterade</em> och inte officiella data.
+    Plattformarna tillhandahåller inget publikt API för svarstid. Länkarna är officiella kontakt-/klagomålskanaler.
+  </div>
+
+  <h2>Plattformar</h2>
+  <div class="grid" id="platforms"></div>
+
+  <h2>Politiker &amp; myndigheter</h2>
+  <div class="grid" id="politics"></div>
+
+  <h2>Rapportera svarstid</h2>
+  <p class="sub">Hjälp andra genom att berätta vad du fick för svar och hur lång tid det tog.</p>
+  <form class="report" id="reportForm">
+    <label for="target">Vem kontaktade du?</label>
+    <select id="target" required></select>
+
+    <label for="channel">Via vilken kanal?</label>
+    <select id="channel">
+      <option>E-post</option>
+      <option>Webbformulär</option>
+      <option>Klagomålssida</option>
+      <option>Sociala medier</option>
+      <option>Telefon</option>
+      <option>Annat</option>
+    </select>
+
+    <label for="days">Hur många dagar tog svaret? (0 = inget svar än)</label>
+    <input id="days" type="number" min="0" value="0" required>
+
+    <label for="comment">Kommentar (valfritt)</label>
+    <textarea id="comment" rows="2" placeholder="T.ex. fick automatiskt svar, ingen människa…"></textarea>
+
+    <button type="submit">Skicka rapport</button>
+  </form>
+
+  <div class="reports" id="reports"></div>
+</main>
+<footer>Kontaktkraft · öppen källkod · data sparas lokalt i din webbläsare</footer>
+
+<script>
+const platforms = [
+  { name: "YouTube / Google", desc: "Juridisk service (Indien). För allmänna ärenden: Googles hjälpcenter.", url: "https://support.google.com/youtube/answer/6154232" },
+  { name: "Meta (Facebook/Instagram)", desc: "Juridisk service. För klagomål: Metas hjälpcenter.", url: "https://www.facebook.com/help/contact/268557614918421" },
+  { name: "X (Twitter)", desc: "Klagomålsformulär / hjälpcenter.", url: "https://help.x.com/en/forms" },
+  { name: "Snapchat", desc: "Supportcenter och kontaktformulär.", url: "https://support.snapchat.com/en-US/i-need-help" },
+  { name: "OpenAI", desc: "Hjälpcenter och kontaktformulär.", url: "https://help.openai.com/" },
+  { name: "TikTok", desc: "Support och rapportering.", url: "https://www.tiktok.com/legal/report/feedback" }
+];
+
+const politics = [
+  { name: "EU-parlamentet", desc: "Sök ledamöter och kontakta dem.", url: "https://www.europarl.europa.eu/meps/sv/home" },
+  { name: "IPU Parline", desc: "Parlament i över 190 länder – telefonnummer och kontaktvägar.", url: "https://data.ipu.org/" },
+  { name: "USA – Vita huset", desc: "Kontakta presidenten / administrationen.", url: "https://www.whitehouse.gov/contact/" },
+  { name: "USA – Kongressen", desc: "Sök ledamöter i representanthuset och senaten.", url: "https://www.congress.gov/members" },
+  { name: "Storbritannien – Parlamentet", desc: "Hitta din MP.", url: "https://members.parliament.uk/FindYourMP" },
+  { name: "Sverige – Riksdagen", desc: "Sök ledamöter och kontaktvägar.", url: "https://www.riksdagen.se/sv/ledamoter-och-partier/" }
+];
+
+function renderList(id, items) {
+  const el = document.getElementById(id);
+  el.innerHTML = items.map(i => `
+    <div class="card" data-search="${(i.name + ' ' + i.desc).toLowerCase()}">
+      <h3>${i.name}</h3>
+      <p>${i.desc}</p>
+      <a href="${i.url}" target="_blank" rel="noopener">${i.url}</a>
+      <span class="badge">Officiell kanal</span>
+    </div>`).join('');
+}
+
+renderList('platforms', platforms);
+renderList('politics', politics);
+
+// Fyll target-select
+const targetSel = document.getElementById('target');
+[...platforms, ...politics].forEach(i => {
+  const o = document.createElement('option');
+  o.value = i.name; o.textContent = i.name;
+  targetSel.appendChild(o);
+});
+
+// Sökfilter
+document.getElementById('search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = c.dataset.search.includes(q) ? '' : 'none';
+  });
+});
+
+// Rapporter i localStorage
+const KEY = 'kontaktkraft_reports';
+function loadReports() { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+function saveReports(r) { localStorage.setItem(KEY, JSON.stringify(r)); }
+
+function renderReports() {
+  const list = loadReports();
+  const el = document.getElementById('reports');
+  if (!list.length) { el.innerHTML = '<p class="sub">Inga rapporter än.</p>'; return; }
+  el.innerHTML = list.slice().reverse().map(r => `
+    <div class="report-item">
+      <strong>${r.target}</strong> · ${r.channel} · ${r.days} dagar
+      ${r.comment ? `<div>${r.comment}</div>` : ''}
+      <div class="meta">${new Date(r.ts).toLocaleString('sv-SE')}</div>
+    </div>`).join('');
+}
+
+document.getElementById('reportForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = {
+    target: targetSel.value,
+    channel: document.getElementById('channel').value,
+    days: Number(document.getElementById('days').value),
+    comment: document.getElementById('comment').value.trim(),
+    ts: Date.now()
+  };
+  const list = loadReports(); list.push(r); saveReports(list);
+  e.target.reset(); renderReports();
+});
+
+renderReports();
+</script>
+</body>
+</html>
