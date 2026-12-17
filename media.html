@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media, visselblåsare och dataintrång</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --text: #e8eaf0;
+    --muted: #9aa3b2; --accent: #4f8cff; --ok: #3ecf8e; --warn: #f5a623; --danger: #e5484d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header { padding: 28px 20px 12px; max-width: 960px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 1.8rem; }
+  .sub { color: var(--muted); font-size: 0.95rem; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--accent); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid #232733; border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .card p { margin: 0 0 8px; color: var(--muted); font-size: 0.88rem; }
+  .card a { color: var(--accent); text-decoration: none; word-break: break-all; font-size: 0.85rem; }
+  .card a:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+    background: #1e2430; color: var(--muted); margin-top: 8px; margin-right: 4px;
+  }
+  .badge.danger { background: #3a1418; color: var(--danger); }
+  .badge.warn { background: #3a2e14; color: var(--warn); }
+  .badge.ok { background: #14352a; color: var(--ok); }
+  .note {
+    background: #1a1d26; border-left: 3px solid var(--warn); padding: 12px 14px;
+    border-radius: 8px; color: var(--muted); font-size: 0.85rem; margin: 16px 0;
+  }
+  .note.danger { border-left-color: var(--danger); }
+  footer { color: var(--muted); font-size: 0.8rem; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Media, visselblåsare och dataintrång</h1>
+  <div class="sub">Vem rapporterar, vem finansierar, vem övervakar – och vem hålls ansvarig?</div>
+</header>
+<main>
+
+  <p><a href="index.html" style="color:#4f8cff;">← Kontaktkraft</a> · <a href="ansvarighet.html" style="color:#4f8cff;">Ansvarighet</a></p>
+
+  <div class="note">
+    <strong>Läs detta först:</strong> Denna sida samlar dokumenterade anknytningar mellan medier, visselblåsare,
+    underrättelsetjänster och dataintrång. Där uppgifterna är omstridda eller kommer från en partisk källa står det explicit.
+  </div>
+
+  <h2>WikiLeaks och mediesamarbeten</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>WikiLeaks – publiceringspartners</h3>
+      <p>Kärnpartner vid publiceringen av Afghanistankrigets dokument 2010: The Guardian, The New York Times, Der Spiegel, Le Monde. Aftenposten (Norge) erhöll alla 250 000 oredigerade diplomatiska dokument. RT har listats som mediepartner.</p>
+      <a href="https://wikileaks.org/" target="_blank" rel="noopener">wikileaks.org</a>
+      <div><span class="badge">Publiceringspartner</span></div>
+    </div>
+    <div class="card">
+      <h3>AP – finansiär eller juridisk stöd?</h3>
+      <p>Enligt Assanges egna uttalanden har AP, Los Angeles Times och National Newspaper Publishers Association donerat juridiskt bistånd – inte driftbidrag. AP har inte offentligt bekräftat detta. RTVE rapporterade 2010 att AP listades bland institutionerna bakom WikiLeaks, men detta är en förenklad beskrivning.</p>
+      <div><span class="badge warn">Assanges uttalanden</span><span class="badge">Juridiskt stöd</span></div>
+    </div>
+    <div class="card">
+      <h3>Aftonbladet – svensk partner som aldrig blev av</h3>
+      <p>Augusti 2010: Aftonbladet meddelade att Julian Assange skulle bli kolumnist. Chefredaktör Jan Helin träffade Assange i Sverige för att bli "svensk partner" och ingick överenskommelse om kolumnistskap. Planen var att bilda medieföretag i Sverige och använda tryckfrihetslagstiftningen som skydd. Samarbetet avbröts kort därefter på grund av sexualbrottsanklagelserna.</p>
+      <a href="https://www.svt.se/" target="_blank" rel="noopener">SVT: Fallet Assange</a>
+      <div><span class="badge warn">Avbrutet samarbete</span></div>
+    </div>
+  </div>
+
+  <h2>Edward Snowden och NSA</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Snowden – visselblåsare</h3>
+      <p>Född 21 juni 1983 i Elizabeth City, North Carolina. CIA 2006, IT-expert i Genève, lämnade CIA 2009, underleverantör till NSA hos Dell och Booz Allen Hamilton. Maj 2013: överlämnade miljontals hemligstämplade dokument till The Guardian och The Washington Post. USA väckte åtal för spioneri och stöld av statlig egendom (potentiellt 35 års fängelse). Ryssland beviljade asyl augusti 2013.</p>
+      <a href="https://www.svt.se/" target="_blank" rel="noopener">SVT</a>
+      <div><span class="badge danger">Åtalad, inte dömd</span><span class="badge">Visselblåsare</span></div>
+    </div>
+    <div class="card">
+      <h3>NSA – massövervakning</h3>
+      <p>Snowdens avslöjanden 2013 visade PRISM och Upstream: NSA samarbetade med Google, Facebook, AT&T, Verizon med flera för massövervakning. Snowden undvek medvetet att ge känsliga dokument till Assange; personer nära honom sa att han "medvetet undvek" detta.</p>
+      <div><span class="badge danger">Massövervakning</span></div>
+    </div>
+    <div class="card">
+      <h3>WikiLeaks och NSA – "Espionnage Elysee"</h3>
+      <p>2015 publicerade WikiLeaks dokument som påstods visa att NSA övervakade franska presidenter Chirac, Sarkozy och Hollande. Amerikanska och europeiska säkerhetskällor sa att dokumenten "verkade inte komma från Snowden-material" och utredde möjligheten att det fanns en "ny läckare".</p>
+      <div><span class="badge warn">Omstridd källa</span></div>
+    </div>
+  </div>
+
+  <h2>Have I Been Pwned och Troy Hunt</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Troy Hunt – white hat</h3>
+      <p>Australisk säkerhetsforskare, bosatt på Gold Coast. Grundade HIBP december 2013 efter Adobes dataintrång (153 miljoner poster). Arbetade på Pfizer i Sydney 2001–2015. Microsoft Regional Director och MVP. Har vittnat inför USA:s kongress. HIBP sköts av honom ensam, utan anställda; hans fru Charlotte sköter administrationen.</p>
+      <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">haveibeenpwned.com</a>
+      <div><span class="badge ok">White hat</span><span class="badge warn">Juridisk gråzon</span></div>
+    </div>
+    <div class="card">
+      <h3>"2844 Separate Data Breaches" – aggregerad post</h3>
+      <p>Februari 2018 hittades en samling på nästan 3000 påstådda dataintrångsdata online. 2844 filer (över 80 miljoner unika e-postadresser) hade inte tidigare setts av HIBP. Varje fil innehöll e-postadresser och klartextlösenord. HIBP laddade upp dem som en enda "unverified" post – kan inte bekräfta äktheten, men väljer att inkludera dem.</p>
+      <div><span class="badge warn">Unverified</span><span class="badge">80,1 miljoner adresser</span></div>
+    </div>
+    <div class="card">
+      <h3>Kritik mot HIBP</h3>
+      <p>Enpersonsverksamhet, ingen extern revision, innehav av enorma mängder känslig data. Universitetet i Sydney-experten Jane Andrew: "He's not a company that's audited. He's just a dude on the web." FBI förlitade sig på honom under en operation och överförde data om 80 miljoner komprometterade konton till hans server. ABC rapporterade att han verkat i en "legal grey area" i ett decennium men aldrig stämts.</p>
+      <div><span class="badge warn">Ifrågasatt ansvar</span></div>
+    </div>
+  </div>
+
+  <h2>AP – oberoende eller inte?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>AP:s officiella position</h3>
+      <p>AP är ett ideellt nyhetskooperativ ägt av amerikanska nyhetsorganisationer, utan externa ägare eller statlig finansiering. VD Gary Pruitt 2019: "Ingen äger AP. Vi är verkligen oberoende." VD Daisy Veerasingham 2025: "AP tillhandahåller samma nyhetsrapport till varje nyhetsorganisation varje dag."</p>
+      <a href="https://www.ap.org/" target="_blank" rel="noopener">ap.org</a>
+      <div><span class="badge ok">Strukturellt oberoende</span></div>
+    </div>
+    <div class="card">
+      <h3>Kritik: rasfrågor och vinkling</h3>
+      <p>September 2026: AP rapporterade om en svart kvinnas död i Mississippi och använde ordet "lynchning" upprepade gånger, men utelämnade de misstänktas ras (också svarta). Offrets mamma sa att hon inte trodde det var rasrelaterat. Mediaite och Washington Examiner kritiserade AP för att "pressa fram en falsk lynchningberättelse".</p>
+      <div><span class="badge warn">Kritiserad vinkling</span></div>
+    </div>
+    <div class="card">
+      <h3>Trump-administrationen och AP</h3>
+      <p>Februari 2025: Vita huset förbjöd AP:s reportrar från Ovala kontoret och Air Force One efter att AP vägrat ändra "Gulf of Mexico" till "Gulf of America". AP stämde och vann i första instans, men Vita huset begränsade fortfarande AP:s tillträde. NYT: Trump-teamet är "oförsonliga" i målet om "fullspektrumdominans" över informationsmiljön.</p>
+      <div><span class="badge danger">Politisk konflikt</span></div>
+    </div>
+  </div>
+
+  <h2>Sammanfattning</h2>
+  <div class="note">
+    <strong>Mönstret:</strong> WikiLeaks publicerar – medierna rapporterar – visselblåsare avslöjar – underrättelsetjänster övervakar – dataintrångsaggregatorer samlar in. Varje led har sina egna incitament, och gränsen mellan "oberoende", "finansiär" och "samarbetspartner" är ofta otydlig.
+    <br><br>
+    <strong>Viktiga förbehåll:</strong> AP:s "finansiering" av WikiLeaks kommer från Assanges egna uttalanden och är inte bekräftad av AP. AP:s "partiskhet" är en kritik från konservativt håll, inte ett etablerat faktum. HIBP:s "unverified"-poster kan innehålla data som inte är äkta. Snowden är åtalad men inte dömd.
+  </div>
+
+</main>
+<footer>Media, visselblåsare och dataintrång · öppen källkod · bygger på offentliga källor</footer>
+</body>
+</html>
